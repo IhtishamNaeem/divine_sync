@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Divine Sync - Upper Level</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Hind+Siliguri:wght@300;400;600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cosmic: radial-gradient(circle at 50% 0%, #2e003e 0%, #050014 70%); /* Deep Purple to Black */
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-glow: #e0ccff;
+            --accent-light: #ffffff;
+            --mystic-gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: #050014; /* Fallback */
+            background-image: var(--bg-cosmic);
+            color: var(--text-glow);
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Light Beam Effect */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(rgba(255,255,255,0.05), transparent 60%);
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3em;
+            color: var(--accent-light);
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--mystic-gold);
+            margin-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            display: inline-block;
+            padding-top: 10px;
+        }
+
+        /* Protocol Sections */
+        .protocol-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .protocol-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .protocol-item:last-child {
+            border-bottom: none;
+        }
+
+        .protocol-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            color: rgba(255,255,255,0.1);
+            margin-right: 20px;
+            line-height: 1;
+        }
+
+        .content h2 {
+            margin: 0 0 10px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.2em;
+        }
+
+        .tech-analogy {
+            font-size: 0.85em;
+            color: #b388ff; /* Light Violet */
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #ddd;
+            font-weight: 300;
+        }
+
+        /* State Indicator */
+        .state-indicator {
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Cinzel', serif;
+            color: var(--accent-light);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 50px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.8em;
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .author-name {
+            color: var(--accent-light);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: var(--mystic-gold);
+            text-decoration: none;
+            margin: 0 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            text-shadow: 0 0 10px var(--mystic-gold);
+        }
+
+        /* Print Settings */
+        @media print {
+            body { 
+                background-color: #050014 !important; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+                background-image: none;
+            }
+            .glass-panel {
+                background: #0a0a1a !important;
+                border: 1px solid #333;
+                box-shadow: none;
+            }
+            h1, h2, .author-name, .state-indicator { color: #000 !important; } /* If printing on white paper needed, adjust here. Assuming user wants dark aesthetic print */
+            
+            /* Forcing Dark Print (Best result requires high quality printer) */
+             * { text-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>The Divine Sync 🌌</h1>
+        <div class="subtitle">The Ma'rifah Protocol (Zero-Latency Connection)</div>
+    </header>
+
+    <div class="glass-panel">
+        <div class="protocol-grid">
+            
+            <div class="protocol-item">
+                <div class="protocol-number">01</div>
+                <div class="content">
+                    <span class="tech-analogy">&lt; Ego_Nullification /&gt;</span>
+                    <h2>Fana (Dissolution of Self)</h2>
+                    <div class="description">
+                        এটি হলো "আমি"-কে সিস্টেম থেকে ডিলিট করা। আপনি যখন নামাজে দাঁড়ান বা দান করেন, মনে করবেন না "আমি করছি"। ভাবুন, আল্লাহ আপনাকে দিয়ে করাচ্ছেন। আপনি কেবল একটি স্বচ্ছ মাধ্যম (Transparent Medium)।
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-item">
+                <div class="protocol-number">02</div>
+                <div class="content">
+                    <span class="tech-analogy">&lt; Real_Time_Streaming /&gt;</span>
+                    <h2>Mushahadah (Constant Witnessing)</h2>
+                    <div class="description">
+                        প্রতিটি ঘটনায় আল্লাহর কোড দেখা। পাতা ঝরতে দেখলে ভাববেন না "বাতাসে পড়েছে", ভাবুন "আল্লাহর হুকুমে পড়েছে"। প্রতিটি সুখ এবং প্রতিটি কষ্টে সরাসরি 'Source' (আল্লাহ)-কে দেখতে পাওয়া।
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-item">
+                <div class="protocol-number">03</div>
+                <div class="content">
+                    <span class="tech-analogy">&lt; Error_Handling = False /&gt;</span>
+                    <h2>Ridha (Radical Acceptance)</h2>
+                    <div class="description">
+                        আল্লাহর ফয়সালার ওপর ১% অভিযোগও না থাকা। জীবনে যা কিছু ঘটছে, তা 'Perfect Algorithm' বলে মেনে নেওয়া। বিপদ আসলে বলা— "হে আল্লাহ, তুমি দিয়েছ, তাই আমি খুশি।"
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-item">
+                <div class="protocol-number">04</div>
+                <div class="content">
+                    <span class="tech-analogy">&lt; Direct_Uplink /&gt;</span>
+                    <h2>The Night Ascensions</h2>
+                    <div class="description">
+                        তাহাজ্জুদ এখন আর "নামাজ" নয়, এটি "মিটিং"। যখন দুনিয়ার সার্ভার ডাউন (ঘুমন্ত), তখন আপনি ডাইরেক্ট লাইনে রবের সাথে কথা বলছেন। এটি প্রেমের চূড়ান্ত মুহূর্ত।
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="state-indicator">
+            CURRENT STATE: SEEKING THE FACE OF ALLAH
+        </div>
+    </div>
+
+    <footer>
+        <div style="margin-bottom: 10px; font-style: italic;">"When the 'I' disappears, only 'He' remains."</div>
+        <div>
+            <span class="author-name">ইহতিশামুল হক নাঈম</span> | AI Engineer & Islamic Scholar
+        </div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/naeemazhar2" target="_blank">FACEBOOK</a>
+            <a href="https://www.youtube.com/@IHTISHAMUL" target="_blank">YOUTUBE</a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
